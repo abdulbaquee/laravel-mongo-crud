@@ -1,0 +1,107 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+@id = 68930d2827540412e907ad15
+
+### ========================================
+### COMPLETE USER WORKFLOW TESTING
+### ========================================
+
+### Step 1: Create a new user
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Workflow Test User",
+    "email": "workflow1@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "role": "user",
+    "status": "active",
+    "phone": "+1234567890"
+}
+
+### Step 2: Get all users to see the created user
+GET {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 3: Get the specific user by ID (replace {id} with the ID from step 1)
+GET {{hostname}}/api/{{version}}/users/{{id}}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 4: Update the user's information
+PUT {{hostname}}/api/{{version}}/users/{{id}}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Updated Workflow User1",
+    "phone": "+9876543210",
+    "profile_image": "https://example.com/updated-avatar.jpg"
+}
+
+### Step 5: Change user status to inactive
+PATCH {{hostname}}/api/{{version}}/users/{{id}}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "inactive"
+}
+
+### Step 6: Verify user is now inactive
+GET {{hostname}}/api/{{version}}/users/active
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 7: Change user status back to active
+PATCH {{hostname}}/api/{{version}}/users/{{id}}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "active"
+}
+
+### Step 8: Change user role to manager
+PUT {{hostname}}/api/{{version}}/users/{{id}}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "role": "manager"
+}
+
+### Step 9: Verify user is now a manager
+GET {{hostname}}/api/{{version}}/users/role/manager
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 10: Search for the user by name
+GET {{hostname}}/api/{{version}}/users?search=Workflow
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 11: Get user with pagination
+GET {{hostname}}/api/{{version}}/users?per_page=2&sort_by=name&sort_order=asc
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 12: Delete the user
+DELETE {{hostname}}/api/{{version}}/users/{{id}}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 13: Verify user is deleted (should return 404)
+GET {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Step 14: Final check - get all users
+GET {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}} 

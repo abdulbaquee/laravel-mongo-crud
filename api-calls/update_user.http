@@ -1,0 +1,111 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+
+### Update User - Basic Info (Replace {id} with actual user ID)
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "John Smith Updated",
+    "phone": "+1234567890"
+}
+
+### Update User - Full Profile
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "John Smith",
+    "email": "john.smith@example.com",
+    "phone": "+1234567890",
+    "role": "manager",
+    "status": "active",
+    "profile_image": "https://example.com/new-avatar.jpg"
+}
+
+### Update User - Change Password
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "password": "newpassword123",
+    "password_confirmation": "newpassword123"
+}
+
+### Update User - Change Role
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "role": "admin"
+}
+
+### Update User - Change Status
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "inactive"
+}
+
+### Update User - Partial Update (Name Only)
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "New Name Only"
+}
+
+### Update User - Invalid Email (Duplicate)
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "email": "existing@example.com"
+}
+
+### Update User - Invalid Password (Mismatch)
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "password": "newpassword123",
+    "password_confirmation": "differentpassword"
+}
+
+### Update User - Invalid Role
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "role": "invalid_role"
+}
+
+### Update User - Invalid Status
+PUT {{hostname}}/api/{{version}}/users/{id}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "invalid_status"
+}
+
+### Update Non-existent User
+PUT {{hostname}}/api/{{version}}/users/507f1f77bcf86cd799439011
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Non-existent User"
+} 

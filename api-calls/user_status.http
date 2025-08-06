@@ -1,0 +1,58 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+
+### Change User Status to Active (Replace {id} with actual user ID)
+PATCH {{hostname}}/api/{{version}}/users/{id}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "active"
+}
+
+### Change User Status to Inactive
+PATCH {{hostname}}/api/{{version}}/users/{id}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "inactive"
+}
+
+### Change User Status to Pending
+PATCH {{hostname}}/api/{{version}}/users/{id}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "pending"
+}
+
+### Change User Status - Invalid Status
+PATCH {{hostname}}/api/{{version}}/users/{id}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "invalid_status"
+}
+
+### Change User Status - Missing Status
+PATCH {{hostname}}/api/{{version}}/users/{id}/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "other_field": "value"
+}
+
+### Change User Status - Non-existent User
+PATCH {{hostname}}/api/{{version}}/users/507f1f77bcf86cd799439011/status
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "status": "active"
+} 

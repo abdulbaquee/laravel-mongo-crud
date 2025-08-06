@@ -1,0 +1,21 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+
+@id = 68930d2e27540412e907ad16
+
+### Delete User (Replace {id} with actual user ID)
+DELETE {{hostname}}/api/{{version}}/users/{{id}}
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Delete Non-existent User
+DELETE {{hostname}}/api/{{version}}/users/507f1f77bcf86cd799439011
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Delete User with Invalid ID Format
+DELETE {{hostname}}/api/{{version}}/users/invalid-id
+Content-Type: {{contentType}}
+Accept: {{contentType}} 

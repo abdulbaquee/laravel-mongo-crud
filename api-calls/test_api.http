@@ -1,0 +1,23 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+
+### Test API Health Check
+GET {{hostname}}/api/test
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+### Test API with Different Content Type
+GET {{hostname}}/api/test
+Accept: application/json
+
+### Test API with XML Accept Header
+GET {{hostname}}/api/test
+Accept: application/xml
+
+### Test API with Custom Headers
+GET {{hostname}}/api/test
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+X-Custom-Header: test-value 

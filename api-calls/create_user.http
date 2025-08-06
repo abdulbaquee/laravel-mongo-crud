@@ -1,0 +1,85 @@
+@api-calls
+@hostname = http://127.0.0.1:8000
+@version = v1
+@contentType = application/json
+
+### Create User - Basic
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "role": "user",
+    "status": "active"
+}
+
+### Create User - Admin
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Admin User",
+    "email": "admin@example.com",
+    "password": "admin123456",
+    "password_confirmation": "admin123456",
+    "role": "admin",
+    "status": "active",
+    "phone": "+1234567890"
+}
+
+### Create User - Manager
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Manager User",
+    "email": "manager@example.com",
+    "password": "manager123",
+    "password_confirmation": "manager123",
+    "role": "manager",
+    "status": "active",
+    "phone": "+9876543210",
+    "profile_image": "https://example.com/avatar.jpg"
+}
+
+### Create User - Minimal Data
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Minimal User",
+    "email": "minimal@example.com",
+    "password": "password123",
+    "password_confirmation": "password123"
+}
+
+### Create User - Invalid Data (Password Mismatch)
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Invalid User",
+    "email": "invalid@example.com",
+    "password": "password123",
+    "password_confirmation": "differentpassword"
+}
+
+### Create User - Invalid Email
+POST {{hostname}}/api/{{version}}/users
+Content-Type: {{contentType}}
+Accept: {{contentType}}
+
+{
+    "name": "Invalid Email User",
+    "email": "invalid-email",
+    "password": "password123",
+    "password_confirmation": "password123"
+} 
